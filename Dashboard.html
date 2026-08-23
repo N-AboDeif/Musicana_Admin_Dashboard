@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musicana — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#faf5ff',
+              100: '#f3e8ff',
+              200: '#e9d5ff',
+              300: '#d8b4fe',
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#9333ea',
+              700: '#7e22ce',
+              800: '#6b21a8',
+              900: '#581c87',
+              950: '#3b0764',
+            },
+            surface: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              700: '#1e1b2e',
+              800: '#151225',
+              850: '#110f20',
+              900: '#0c0a18',
+              950: '#080612',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'light' || (!stored && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+          document.documentElement.classList.add('light');
+        }
+      })();
+  </script>
+  <link rel="stylesheet" href="Dashboard.css" />
+</head>
+
+<body class="bg-surface-950 text-surface-100 font-sans antialiased">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside id="sidebar"
+    class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-900/95 backdrop-blur-xl border-r border-white/5 flex flex-col transition-transform duration-300 lg:translate-x-0 -translate-x-full">
+    <!-- Logo -->
+    <div class="px-6 py-5 flex items-center gap-3 border-b border-white/5">
+      <div
+        class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-pink-500 flex items-center justify-center shadow-lg shadow-brand-500/30">
+        <i data-lucide="music" class="w-5 h-5 text-white"></i>
+      </div>
+      <span
+        class="text-lg font-bold tracking-tight bg-gradient-to-r from-brand-300 to-pink-400 bg-clip-text text-transparent">Musicana</span>
+      <button id="sidebarClose" class="ml-auto lg:hidden p-1 rounded-lg hover:bg-white/10 transition"><i data-lucide="x"
+          class="w-5 h-5"></i></button>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1 sidebar-nav">
+      <p class="px-3 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-widest text-surface-200/40">Main</p>
+      <a href="#" data-section="dashboard"
+        class="nav-link active flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="layout-dashboard" class="w-[18px] h-[18px]"></i> Dashboard
+      </a>
+
+      <p class="px-3 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-surface-200/40">Content</p>
+      <a href="#" data-section="tracks"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="disc-3" class="w-[18px] h-[18px]"></i> Tracks
+      </a>
+      <a href="#" data-section="albums"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="album" class="w-[18px] h-[18px]"></i> Albums
+      </a>
+      <a href="#" data-section="artists"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="mic-2" class="w-[18px] h-[18px]"></i> Artists
+      </a>
+      <a href="#" data-section="playlists"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="list-music" class="w-[18px] h-[18px]"></i> Playlists
+      </a>
+      <a href="#" data-section="categories"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="tags" class="w-[18px] h-[18px]"></i> Categories
+      </a>
+
+      <p class="px-3 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-surface-200/40">Management</p>
+      <a href="#" data-section="users"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="users" class="w-[18px] h-[18px]"></i> Users
+      </a>
+      <a href="#" data-section="analytics"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="bar-chart-3" class="w-[18px] h-[18px]"></i> Analytics
+      </a>
+      <a href="#" data-section="settings"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="settings" class="w-[18px] h-[18px]"></i> Settings
+      </a>
+    </nav>
+
+    <!-- Sidebar footer -->
+    <div class="px-4 py-4 border-t border-white/5">
+      <div class="flex items-center gap-3">
+        <img src="http://static.photos/people/200x200/42"
+          class="w-9 h-9 rounded-full object-cover ring-2 ring-brand-500/40" alt="avatar" />
+        <div class="min-w-0">
+          <p class="text-sm font-semibold truncate">Admin User</p>
+          <p class="text-xs text-surface-200/50 truncate">admin@musicana.io</p>
+        </div>
+        <a href="/User Dashboard/public/loginForm.html">
+          <button class="ml-auto p-1.5 rounded-lg hover:bg-white/10 transition"><i data-lucide="log-out"
+              class="w-4 h-4 text-surface-200/50">
+
+            </i>
+          </button>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════ MAIN AREA ══════════ -->
+  <div class="lg:ml-64 min-h-screen flex flex-col">
+    <!-- Top bar -->
+    <header class="sticky top-0 z-30 bg-surface-950/80 backdrop-blur-xl border-b border-white/5">
+      <div class="flex items-center gap-4 px-4 sm:px-6 py-3">
+        <button id="sidebarOpen" class="lg:hidden p-2 rounded-xl hover:bg-white/10 transition"><i data-lucide="menu"
+            class="w-5 h-5"></i></button>
+        <div class="relative flex-1 max-w-md">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-200/40"></i>
+          <input id="globalSearch" type="text" placeholder="Search anything…"
+            class="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2 text-sm placeholder:text-surface-200/30 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500/50 transition" />
+        </div>
+        <div class="flex items-center gap-2 ml-auto">
+          <button class="relative p-2 rounded-xl hover:bg-white/10 transition">
+            <i data-lucide="bell" class="w-5 h-5 text-surface-200/60"></i>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-pink-500 rounded-full"></span>
+          </button>
+          <button id="themeToggle" class="p-2 rounded-xl hover:bg-white/10 transition" title="Toggle theme">
+            <i data-lucide="moon" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page content -->
+    <main id="mainContent" class="flex-1 px-4 sm:px-6 py-6 overflow-y-auto">
+      <!-- Sections are injected by JS -->
+    </main>
+  </div>
+
+  <!-- ══════════ MODAL CONTAINER ══════════ -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div id="modalBox"
+      class="bg-surface-800 border border-white/10 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto transform scale-95 opacity-0 transition-all duration-200">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ TOAST ══════════ -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="script.js"></script>
+  <script src="JS/Data.JS"></script>
+  <script src="JS/Utils/Helpers.JS"></script>
+  <script src="JS/Utils/Charts.JS"></script>
+  <script src="JS/Sections/Dashboard.JS"></script>
+  <script src="JS/Sections/Tracks.JS"></script>
+  <script src="JS/Sections/Albums.JS"></script>
+  <script src="JS/Sections/Artists.JS"></script>
+  <script src="JS/Sections/Playlists.JS"></script>
+  <script src="JS/Sections/Categories.JS"></script>
+  <script src="JS/Sections/Users.JS"></script>
+  <script src="JS/Sections/Analytics.JS"></script>
+  <script src="JS/Sections/Settings.JS"></script>
+
+</body>
+
+</html>
